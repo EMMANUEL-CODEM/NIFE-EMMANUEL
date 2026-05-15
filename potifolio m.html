@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nife Emmanuel — Frontend Developer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark:    '#0A0A0A',
+            darker:  '#050505',
+            card:    '#111111',
+            cardHov: '#161616',
+            violet:  '#7C3AED',
+            violetLt:'#A78BFA',
+            cyan:    '#06B6D4',
+            cyanLt:  '#67E8F9',
+            gold:    '#F59E0B',
+            slate:   '#94A3B8',
+            slateD:  '#475569',
+          },
+          fontFamily: {
+            headline: ['Syne', 'sans-serif'],
+            body:     ['Space Grotesk', 'sans-serif'],
+            mono:     ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; box-sizing: border-box; }
+
+    body {
+      background-color: #0A0A0A;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* ---- LOADER ---- */
+    #loader { transition: opacity 0.9s ease, transform 0.9s ease; }
+
+    /* ---- NAVBAR ---- */
+    #navbar { transition: all 0.4s ease; }
+    #navbar.scrolled {
+      background-color: rgba(10,10,10,0.97);
+      border-bottom: 1px solid rgba(124,58,237,0.15);
+      backdrop-filter: blur(20px);
+    }
+
+    /* ---- MOBILE MENU ---- */
+    #mobile-menu {
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      max-height: 0; opacity: 0; overflow: hidden;
+    }
+    #mobile-menu.open { max-height: 500px; opacity: 1; }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(124,58,237,0.3); }
+      50%       { box-shadow: 0 0 40px rgba(124,58,237,0.6), 0 0 80px rgba(6,182,212,0.2); }
+    }
+    @keyframes slideRight {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #7C3AED, #06B6D4, #F59E0B);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    .violet-text {
+      background: linear-gradient(135deg, #7C3AED, #A78BFA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: #7C3AED;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    .float-anim { animation: float 4s ease-in-out infinite; }
+    .glow-anim  { animation: glow 3s ease-in-out infinite; }
+
+    /* ---- GRID PATTERN ---- */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(124,58,237,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,58,237,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ---- CARD ---- */
+    .project-card {
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(124,58,237,0.4);
+      box-shadow: 0 20px 60px rgba(124,58,237,0.15);
+    }
+
+    /* ---- SKILL BAR ---- */
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7C3AED, #06B6D4);
+      border-radius: 999px;
+      transition: width 1.5s ease;
+    }
+
+    /* ---- MARQUEE ---- */
+    .marquee-track {
+      display: flex;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+
+    /* ---- SCROLLBAR ---- */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#7C3AED, #06B6D4);
+      border-radius: 2px;
+    }
+
+    /* ---- NOISE TEXTURE ---- */
+    .noise::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="grid-bg">
+
+<!-- ========== PAGE LOADER ========== -->
+<div id="loader" class="fixed inset-0 z-[9999] bg-darker flex flex-col items-center justify-center gap-8">
+
+  <!-- Background glow -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-violet/5 blur-3xl"></div>
+    <div class="absolute top-1/3 right-1/4 w-64 h-64 rounded-full bg-cyan/5 blur-3xl"></div>
+  </div>
+
+  <!-- Logo mark -->
+  <div class="relative z-10 flex flex-col items-center gap-4" style="animation: fadeUp 0.7s ease forwards;">
+    <div class="relative w-16 h-16 glow-anim">
+      <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-violet to-cyan opacity-20"></div>
+      <div class="absolute inset-0.5 rounded-xl bg-darker flex items-center justify-center">
+        <span class="font-headline text-2xl font-bold gradient-text">YL</span>
+      </div>
+    </div>
+    <div class="flex flex-col items-center gap-1">
+      <span class="font-headline text-xl font-bold text-white">Nife Emmanuel</span>
+      <span class="font-mono text-[10px] text-violet tracking-widest">Frontend Developer</span>
+    </div>
+  </div>
+
+  <!-- Spinning loader -->
+  <div class="relative w-14 h-14 z-10">
+    <div class="absolute inset-0 rounded-full border border-violet/10"></div>
+    <div class="absolute inset-0 rounded-full border-t-2 border-violet" style="animation: spin 1s linear infinite;"></div>
+    <div class="absolute inset-2 rounded-full border border-cyan/10"></div>
+    <div class="absolute inset-2 rounded-full border-b border-cyan" style="animation: spin 1.6s linear infinite;"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <div class="w-2 h-2 rounded-full bg-violet animate-pulse"></div>
+    </div>
+  </div>
+
+  <!-- Text & bar -->
+  <div class="flex flex-col items-center gap-3 z-10">
+    <p class="font-mono text-[10px] text-slate/50" id="loader-text">Initializing...</p>
+    <div class="w-48 h-px bg-white/5 overflow-hidden">
+      <div id="loader-bar" class="h-full bg-gradient-to-r from-violet via-cyan to-gold"
+        style="width:0%; transition: width 0.3s ease;"></div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-6 md:px-16 py-4 flex items-center justify-between bg-transparent">
+
+  <!-- Logo -->
+  <a href="#" class="flex items-center gap-3 group">
+    <div class="relative w-9 h-9 glow-anim">
+      <div class="absolute inset-0 rounded-lg bg-gradient-to-br from-violet to-cyan opacity-30 group-hover:opacity-60 transition-opacity duration-300"></div>
+      <div class="absolute inset-0.5 rounded-lg bg-dark flex items-center justify-center">
+        <span class="font-headline text-sm font-bold gradient-text">YL</span>
+      </div>
+    </div>
+    <div class="flex flex-col leading-none">
+      <span class="font-headline text-base font-bold text-white">Nife Emmanuel</span>
+      <span class="font-mono text-[8px] text-violet tracking-widest">Frontend Dev</span>
+    </div>
+  </a>
+
+  <!-- Desktop Nav -->
+  <ul class="hidden md:flex items-center gap-8 font-body text-[11px] tracking-[0.15em] uppercase text-slate/60">
+    <li><a href="#about"    class="hover:text-violet transition-colors duration-300">About</a></li>
+    <li><a href="#skills"   class="hover:text-violet transition-colors duration-300">Skills</a></li>
+    <li><a href="#projects" class="hover:text-violet transition-colors duration-300">Projects</a></li>
+    <li><a href="#testimonials" class="hover:text-violet transition-colors duration-300">Reviews</a></li>
+    <li><a href="#contact"  class="hover:text-violet transition-colors duration-300">Contact</a></li>
+  </ul>
+
+  <!-- Right -->
+  <div class="hidden md:flex items-center gap-4">
+    <a href="mailto:jakesamme99@gmail.com"
+      class="font-mono text-[10px] tracking-widest uppercase px-6 py-2.5 border border-violet/40 text-violet hover:bg-violet hover:text-white transition-all duration-300 glow-anim">
+      Hire Me
+    </a>
+  </div>
+
+  <!-- Hamburger -->
+  <button id="menu-btn" class="md:hidden text-violet text-xl focus:outline-none">
+    <i class="fas fa-bars" id="menu-icon"></i>
+  </button>
+
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed top-[68px] left-0 w-full bg-dark/98 z-40 px-8 py-6 flex flex-col gap-5 font-body text-[11px] tracking-[0.2em] uppercase text-slate/60 border-b border-violet/10">
+  <a href="#about"    class="hover:text-violet transition-colors py-1" onclick="closeMenu()">About</a>
+  <a href="#skills"   class="hover:text-violet transition-colors py-1" onclick="closeMenu()">Skills</a>
+  <a href="#projects" class="hover:text-violet transition-colors py-1" onclick="closeMenu()">Projects</a>
+  <a href="#testimonials" class="hover:text-violet transition-colors py-1" onclick="closeMenu()">Reviews</a>
+  <a href="#contact"  class="hover:text-violet transition-colors py-1" onclick="closeMenu()">Contact</a>
+  <a href="mailto:jakesamme99@gmail.com" onclick="closeMenu()"
+    class="mt-2 text-center border border-violet/40 text-violet py-3 hover:bg-violet hover:text-white transition-all duration-300">
+    Hire Me
+  </a>
+</div>
+
+
+<!-- ========== MAIN ========== -->
+<main>
+  <!-- Sections go here step by step -->
+
+  <!-- ========== HERO SECTION ========== -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden bg-dark pt-20">
+
+  <!-- Background glows -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-violet/8 blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-cyan/6 blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-violet/3 blur-3xl"></div>
+  </div>
+
+  <!-- Grid pattern overlay -->
+  <div class="absolute inset-0 z-0 opacity-30"
+    style="background-image: linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px),
+           linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px);
+           background-size: 60px 60px;">
+  </div>
+
+  <!-- Floating code snippets decoration -->
+  <div class="absolute top-32 right-10 font-mono text-[10px] text-violet/20 hidden lg:block select-none">
+    <div>&lt;div class="hero"&gt;</div>
+    <div class="ml-4">&lt;h1&gt;Nife Emmanuel&lt;/h1&gt;</div>
+    <div>&lt;/div&gt;</div>
+  </div>
+  <div class="absolute bottom-32 left-10 font-mono text-[10px] text-cyan/20 hidden lg:block select-none">
+    <div>const dev = &#123;</div>
+    <div class="ml-4">name: "Nife Emmanuel",</div>
+    <div class="ml-4">role: "Frontend Dev"</div>
+    <div>&#125;</div>
+  </div>
+
+  <!-- Floating dots -->
+  <div class="absolute top-40 right-1/3 w-1.5 h-1.5 rounded-full bg-violet/60 animate-pulse"></div>
+  <div class="absolute bottom-48 left-1/3 w-1 h-1 rounded-full bg-cyan/60 animate-pulse delay-500"></div>
+  <div class="absolute top-60 left-1/5 w-1 h-1 rounded-full bg-gold/40 animate-pulse delay-1000"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-16 grid md:grid-cols-2 gap-12 items-center py-20 w-full">
+
+    <!-- Left: Text -->
+    <div class="flex flex-col gap-8" style="animation: fadeUp 1s ease forwards;">
+
+      <!-- Status badge -->
+      <div class="flex items-center gap-3 w-fit">
+        <div class="flex items-center gap-2 px-4 py-2 border border-violet/20 bg-violet/5">
+          <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+          <span class="font-mono text-[10px] text-slate/60 tracking-widest">Available for work</span>
+        </div>
+      </div>
+
+      <!-- Greeting -->
+      <div class="flex flex-col gap-2">
+        <p class="font-mono text-sm text-cyan tracking-widest">
+          &gt; Hello World, I'm
+        </p>
+        <h1 class="font-headline text-5xl md:text-7xl font-bold text-white leading-tight">
+          Nife
+        </h1>
+        <h1 class="font-headline text-5xl md:text-7xl font-bold leading-tight gradient-text">
+          Emmanuel
+        </h1>
+      </div>
+
+      <!-- Typing effect -->
+      <div class="flex items-center gap-2">
+        <span class="font-mono text-sm text-slate/50">I build</span>
+        <span class="font-mono text-sm text-violet font-medium" id="typing-text">Premium Websites</span>
+        <span class="cursor-blink"></span>
+      </div>
+
+      <!-- Bio -->
+      <p class="font-body text-sm text-slate/60 max-w-lg leading-relaxed">
+        A passionate Frontend Developer based in Nigeria 🇳🇬 crafting
+        stunning, high-performance websites for businesses, brands and
+        entrepreneurs. From luxury hair vendors to real estate platforms —
+        I turn ideas into digital experiences that convert.
+      </p>
+
+      <!-- Tech Stack Pills -->
+      <div class="flex flex-wrap gap-2">
+        <span class="font-mono text-[10px] px-3 py-1.5 border border-violet/20 text-violet/70 bg-violet/5">HTML5</span>
+        <span class="font-mono text-[10px] px-3 py-1.5 border border-cyan/20 text-cyan/70 bg-cyan/5">CSS3</span>
+        <span class="font-mono text-[10px] px-3 py-1.5 border border-gold/20 text-gold/70 bg-gold/5">JavaScript</span>
+        <span class="font-mono text-[10px] px-3 py-1.5 border border-violet/20 text-violet/70 bg-violet/5">Tailwind CSS</span>
+        <span class="font-mono text-[10px] px-3 py-1.5 border border-cyan/20 text-cyan/70 bg-cyan/5">React</span>
+        <span class="font-mono text-[10px] px-3 py-1.5 border border-white/10 text-slate/50">+ More</span>
+      </div>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects"
+          class="font-body text-[11px] tracking-widest uppercase px-8 py-4 bg-violet text-white hover:bg-violet/80 transition-all duration-300 shadow-lg shadow-violet/25">
+          View My Work
+        </a>
+        <a href="#contact"
+          class="font-body text-[11px] tracking-widest uppercase px-8 py-4 border border-white/10 text-white/70 hover:border-cyan hover:text-cyan transition-all duration-300">
+          Get In Touch
+        </a>
+        <a href="mailto:jakesamme99@gmail.com"
+          class="font-body text-[11px] tracking-widest uppercase px-8 py-4 border border-gold/30 text-gold/70 hover:border-gold hover:text-gold transition-all duration-300">
+          Hire Me
+        </a>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="flex gap-8 pt-6 border-t border-white/5">
+        <div>
+          <p class="font-headline text-3xl font-bold text-white">5+</p>
+          <p class="font-mono text-[9px] text-slate/40 tracking-widest mt-1">Projects Done</p>
+        </div>
+        <div class="w-px bg-white/5"></div>
+        <div>
+          <p class="font-headline text-3xl font-bold text-white">5+</p>
+          <p class="font-mono text-[9px] text-slate/40 tracking-widest mt-1">Happy Clients</p>
+        </div>
+        <div class="w-px bg-white/5"></div>
+        <div>
+          <p class="font-headline text-3xl font-bold text-white">100%</p>
+          <p class="font-mono text-[9px] text-slate/40 tracking-widest mt-1">Satisfaction</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: Profile Card -->
+    <div class="relative flex justify-center items-center" style="animation: fadeIn 1.3s ease forwards;">
+
+      <!-- Outer glow ring -->
+      <div class="absolute w-80 h-80 md:w-96 md:h-96 rounded-full border border-violet/10 glow-anim"></div>
+      <div class="absolute w-64 h-64 md:w-80 md:h-80 rounded-full border border-cyan/5"></div>
+
+      <!-- Profile image frame -->
+      <div class="relative w-64 h-64 md:w-72 md:h-72">
+
+        <!-- Gradient border -->
+        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-violet via-cyan to-gold p-0.5">
+          <div class="w-full h-full rounded-full bg-dark overflow-hidden">
+            <img
+              src="IO.png"
+              alt="Nife Emmanuel"
+              class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"/>
+          </div>
+        </div>
+
+        <!-- Corner badges -->
+        <div class="absolute -top-4 -right-4 bg-card border border-violet/20 px-4 py-2 shadow-xl float-anim">
+          <p class="font-mono text-[9px] text-violet tracking-widest">Frontend</p>
+          <p class="font-headline text-sm font-bold text-white mt-0.5">Developer</p>
+        </div>
+
+        <div class="absolute -bottom-4 -left-4 bg-violet px-4 py-2 shadow-xl shadow-violet/30">
+          <p class="font-mono text-[9px] text-white/60">Projects</p>
+          <p class="font-headline text-sm font-bold text-white mt-0.5">5+ Done ✓</p>
+        </div>
+
+      </div>
+
+      <!-- Orbiting tech icons -->
+      <div class="absolute top-4 left-4 w-10 h-10 rounded-full bg-card border border-cyan/20 flex items-center justify-center float-anim" style="animation-delay:0.5s;">
+        <i class="fab fa-html5 text-orange-400 text-sm"></i>
+      </div>
+      <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-card border border-violet/20 flex items-center justify-center float-anim" style="animation-delay:1s;">
+        <i class="fab fa-css3-alt text-blue-400 text-sm"></i>
+      </div>
+      <div class="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-card border border-gold/20 flex items-center justify-center float-anim" style="animation-delay:1.5s;">
+        <i class="fab fa-js-square text-yellow-400 text-sm"></i>
+      </div>
+      <div class="absolute bottom-4 left-4 w-10 h-10 rounded-full bg-card border border-cyan/20 flex items-center justify-center float-anim" style="animation-delay:2s;">
+        <i class="fab fa-react text-cyan text-sm"></i>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Marquee -->
+  <div class="absolute bottom-0 left-0 w-full overflow-hidden border-t border-white/5 py-3 z-10">
+    <div class="marquee-track">
+      <span class="font-mono text-[10px] text-slate/25 mx-8">HTML5</span>
+      <span class="text-violet/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">CSS3</span>
+      <span class="text-cyan/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">JavaScript</span>
+      <span class="text-gold/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Tailwind CSS</span>
+      <span class="text-violet/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">React</span>
+      <span class="text-cyan/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Frontend Developer</span>
+      <span class="text-gold/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Nigeria 🇳🇬</span>
+      <span class="text-violet/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Premium Websites</span>
+      <span class="text-cyan/30 mx-2">✦</span>
+      <!-- Repeat -->
+      <span class="font-mono text-[10px] text-slate/25 mx-8">HTML5</span>
+      <span class="text-violet/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">CSS3</span>
+      <span class="text-cyan/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">JavaScript</span>
+      <span class="text-gold/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Tailwind CSS</span>
+      <span class="text-violet/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">React</span>
+      <span class="text-cyan/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Frontend Developer</span>
+      <span class="text-gold/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Nigeria 🇳🇬</span>
+      <span class="text-violet/30 mx-2">✦</span>
+      <span class="font-mono text-[10px] text-slate/25 mx-8">Premium Websites</span>
+      <span class="text-cyan/30 mx-2">✦</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ========== SKILLS & SERVICES SECTION ========== -->
+<section id="skills" class="relative py-24 md:py-36 bg-dark overflow-hidden">
+
+  <!-- Background glows -->
+  <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-cyan/5 blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-violet/5 blur-3xl"></div>
+
+  <!-- Top border -->
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-violet/30 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-16 relative z-10">
+
+    <!-- Section Header -->
+    <div class="flex flex-col items-center text-center gap-4 mb-20">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-px bg-violet/50"></div>
+        <span class="font-mono text-[10px] tracking-[0.5em] uppercase text-violet">What I Do</span>
+        <div class="w-8 h-px bg-violet/50"></div>
+      </div>
+      <h2 class="font-headline text-4xl md:text-6xl font-bold text-white leading-tight">
+        Skills & <span class="gradient-text">Services</span>
+      </h2>
+      <p class="font-body text-sm text-slate/50 max-w-xl leading-relaxed">
+        Combining technical expertise with creative vision to deliver
+        websites that don't just look good — they perform.
+      </p>
+    </div>
+
+    <!-- Skills + Services Grid -->
+    <div class="grid md:grid-cols-2 gap-16 mb-20">
+
+      <!-- Left: Technical Skills -->
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-violet animate-pulse"></div>
+          <h3 class="font-headline text-2xl font-bold text-white">Technical Skills</h3>
+        </div>
+
+        <div class="flex flex-col gap-6" id="skills-container">
+
+          <!-- Skill 1 -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <i class="fab fa-html5 text-orange-400 text-sm"></i>
+                <span class="font-body text-sm text-white/80">HTML5</span>
+              </div>
+              <span class="font-mono text-[10px] text-violet">95%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="skill-bar-fill rounded-full" data-width="95%" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Skill 2 -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <i class="fab fa-css3-alt text-blue-400 text-sm"></i>
+                <span class="font-body text-sm text-white/80">CSS3 & Animations</span>
+              </div>
+              <span class="font-mono text-[10px] text-violet">90%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="skill-bar-fill rounded-full" data-width="90%" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Skill 3 -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <i class="fab fa-js-square text-yellow-400 text-sm"></i>
+                <span class="font-body text-sm text-white/80">JavaScript</span>
+              </div>
+              <span class="font-mono text-[10px] text-violet">85%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="skill-bar-fill rounded-full" data-width="85%" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Skill 4 -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-wind text-cyan text-sm"></i>
+                <span class="font-body text-sm text-white/80">Tailwind CSS</span>
+              </div>
+              <span class="font-mono text-[10px] text-violet">95%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="skill-bar-fill rounded-full" data-width="95%" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Skill 5 -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <i class="fab fa-react text-cyan text-sm"></i>
+                <span class="font-body text-sm text-white/80">React JS</span>
+              </div>
+              <span class="font-mono text-[10px] text-violet">80%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="skill-bar-fill rounded-full" data-width="80%" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Skill 6 -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-mobile-alt text-violet text-sm"></i>
+                <span class="font-body text-sm text-white/80">Responsive Design</span>
+              </div>
+              <span class="font-mono text-[10px] text-violet">98%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="skill-bar-fill rounded-full" data-width="98%" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Skill 7 -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-paint-brush text-gold text-sm"></i>
+                <span class="font-body text-sm text-white/80">UI/UX Design</span>
+              </div>
+              <span class="font-mono text-[10px] text-violet">85%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="skill-bar-fill rounded-full" data-width="85%" style="width:0%"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Services -->
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-cyan animate-pulse"></div>
+          <h3 class="font-headline text-2xl font-bold text-white">What I Build</h3>
+        </div>
+
+        <div class="flex flex-col gap-4">
+
+          <!-- Service 1 -->
+          <div class="group flex items-start gap-5 p-5 bg-card border border-white/5 hover:border-violet/30 hover:bg-cardHov transition-all duration-400 cursor-default">
+            <div class="w-12 h-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0 group-hover:bg-violet/20 transition-colors duration-300">
+              <i class="fas fa-store text-violet text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-headline text-lg text-white font-bold mb-1">E-Commerce & Vendor Sites</h4>
+              <p class="font-body text-xs text-slate/50 leading-relaxed">Hair vendors, skincare stores, jewelry shops & fashion boutiques with full ordering systems.</p>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="group flex items-start gap-5 p-5 bg-card border border-white/5 hover:border-cyan/30 hover:bg-cardHov transition-all duration-400 cursor-default">
+            <div class="w-12 h-12 rounded-xl bg-cyan/10 flex items-center justify-center shrink-0 group-hover:bg-cyan/20 transition-colors duration-300">
+              <i class="fas fa-calendar-check text-cyan text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-headline text-lg text-white font-bold mb-1">Booking & Appointment Sites</h4>
+              <p class="font-body text-xs text-slate/50 leading-relaxed">Salons, stylists, consultants & service businesses with full booking & scheduling systems.</p>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="group flex items-start gap-5 p-5 bg-card border border-white/5 hover:border-gold/30 hover:bg-cardHov transition-all duration-400 cursor-default">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center shrink-0 group-hover:bg-gold/20 transition-colors duration-300">
+              <i class="fas fa-building text-gold text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-headline text-lg text-white font-bold mb-1">Real Estate & Property Sites</h4>
+              <p class="font-body text-xs text-slate/50 leading-relaxed">Property listing platforms, agency websites & real estate portfolios with inquiry systems.</p>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="group flex items-start gap-5 p-5 bg-card border border-white/5 hover:border-violet/30 hover:bg-cardHov transition-all duration-400 cursor-default">
+            <div class="w-12 h-12 rounded-xl bg-violet/10 flex items-center justify-center shrink-0 group-hover:bg-violet/20 transition-colors duration-300">
+              <i class="fas fa-briefcase text-violet text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-headline text-lg text-white font-bold mb-1">Portfolio & Business Sites</h4>
+              <p class="font-body text-xs text-slate/50 leading-relaxed">Personal portfolios, agency sites & corporate business websites with premium aesthetics.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools & Technologies -->
+    <div class="border border-white/5 bg-card p-8 md:p-10 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-violet/50 via-cyan/50 to-gold/50"></div>
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-violet/5 blur-2xl"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div class="flex flex-col gap-3">
+          <span class="font-mono text-[10px] text-violet tracking-widest uppercase">Tools & Technologies</span>
+          <h3 class="font-headline text-2xl font-bold text-white">My Toolkit</h3>
+          <p class="font-body text-xs text-slate/40 max-w-sm leading-relaxed">Every tool I use is chosen for performance, scalability and delivering the best results.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-violet/30 transition-colors duration-300">
+            <i class="fab fa-html5 text-orange-400 text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">HTML5</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-cyan/30 transition-colors duration-300">
+            <i class="fab fa-css3-alt text-blue-400 text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">CSS3</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-gold/30 transition-colors duration-300">
+            <i class="fab fa-js-square text-yellow-400 text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">JavaScript</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-cyan/30 transition-colors duration-300">
+            <i class="fas fa-wind text-cyan text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">Tailwind</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-violet/30 transition-colors duration-300">
+            <i class="fab fa-react text-cyan text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">React</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-gold/30 transition-colors duration-300">
+            <i class="fab fa-git-alt text-orange-500 text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">Git</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-violet/30 transition-colors duration-300">
+            <i class="fab fa-github text-white text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">GitHub</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-cyan/30 transition-colors duration-300">
+            <i class="fas fa-figma text-pink-400 text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">Figma</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-gold/30 transition-colors duration-300">
+            <i class="fab fa-whatsapp text-green-400 text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">WhatsApp API</span>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 bg-dark border border-white/8 hover:border-violet/30 transition-colors duration-300">
+            <i class="fas fa-bolt text-gold text-sm"></i>
+            <span class="font-mono text-[10px] text-slate/60">EmailJS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom border -->
+  <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-violet/30 to-transparent"></div>
+</section>
+
+
+<!-- ========== PROJECTS SECTION ========== -->
+<section id="projects" class="relative py-24 md:py-36 bg-darker overflow-hidden">
+
+  <!-- Background glows -->
+  <div class="absolute top-0 left-0 w-96 h-96 rounded-full bg-violet/5 blur-3xl"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-cyan/5 blur-3xl"></div>
+
+  <!-- Top border -->
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan/30 to-transparent"></div>
+
+  <!-- Big bg text -->
+  <div class="absolute top-1/2 -translate-y-1/2 left-0 font-headline text-[150px] md:text-[220px] font-bold text-white/[0.02] select-none pointer-events-none leading-none tracking-widest">
+    WORK
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-16 relative z-10">
+
+    <!-- Header -->
+    <div class="flex flex-col items-center text-center gap-4 mb-16">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-px bg-cyan/50"></div>
+        <span class="font-mono text-[10px] tracking-[0.5em] uppercase text-cyan">My Work</span>
+        <div class="w-8 h-px bg-cyan/50"></div>
+      </div>
+      <h2 class="font-headline text-4xl md:text-6xl font-bold text-white leading-tight">
+        Featured <span class="gradient-text">Projects</span>
+      </h2>
+      <p class="font-body text-sm text-slate/50 max-w-xl leading-relaxed">
+        Five premium websites built from scratch — each one crafted
+        with attention to detail, performance and client satisfaction.
+      </p>
+
+      <!-- Project counter -->
+      <div class="flex items-center gap-4 mt-2">
+        <div class="flex items-center gap-2 px-4 py-2 border border-violet/20 bg-violet/5">
+          <i class="fas fa-code text-violet text-xs"></i>
+          <span class="font-mono text-[10px] text-violet tracking-widest">5 Projects Completed</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 border border-cyan/20 bg-cyan/5">
+          <i class="fas fa-star text-cyan text-xs"></i>
+          <span class="font-mono text-[10px] text-cyan tracking-widest">100% Client Satisfaction</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="flex flex-col gap-8">
+
+      <!-- Project 1 — Hair Vendor (Large Featured) -->
+      <div class="project-card group relative bg-card overflow-hidden">
+        <div class="grid md:grid-cols-2 gap-0">
+
+          <!-- Image -->
+          <div class="relative h-64 md:h-auto overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=80"
+              alt="Hair Vendor Website"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-card/80 hidden md:block"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent md:hidden"></div>
+
+            <!-- Project number -->
+            <div class="absolute top-5 left-5 font-mono text-6xl font-bold text-white/5 select-none">01</div>
+
+            <!-- Live badge -->
+            <div class="absolute top-5 right-5 flex items-center gap-2 px-3 py-1.5 bg-dark/80 border border-green-500/30 backdrop-blur-sm">
+              <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+              <span class="font-mono text-[9px] text-green-400 tracking-widest">Live Project</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-8 md:p-10 flex flex-col justify-center gap-5 relative">
+            <div class="absolute top-0 left-0 w-px h-full bg-gradient-to-b from-transparent via-violet/30 to-transparent hidden md:block"></div>
+
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-[9px] tracking-widest uppercase text-violet bg-violet/10 px-3 py-1.5 border border-violet/20">Hair & Beauty</span>
+              <span class="font-mono text-[9px] tracking-widest uppercase text-slate/40">2024</span>
+            </div>
+
+            <h3 class="font-headline text-3xl md:text-4xl font-bold text-white leading-tight">
+              Luxury Hairs <br/>
+              <span class="gradient-text text-2xl md:text-3xl">Hair Vendor Website</span>
+            </h3>
+
+            <p class="font-body text-sm text-slate/50 leading-relaxed">
+              A premium hair vendor website for a Lagos-based business offering
+              HD lace wigs, frontal installations & styling services. Features
+              a full wig collection shop, booking system, gallery & WhatsApp
+              order integration.
+            </p>
+
+            <!-- Tech Stack -->
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-[9px] px-2 py-1 border border-violet/20 text-violet/60">HTML5</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-cyan/20 text-cyan/60">Tailwind CSS</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-gold/20 text-gold/60">JavaScript</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-white/10 text-slate/40">WhatsApp API</span>
+            </div>
+
+            <!-- Features -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Wig Shop</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Booking System</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Gallery</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">WhatsApp Orders</span>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex gap-3 mt-2">
+              <a href="https://codewithemmanuel1.github.io/ANIS-LUXURY-HAIRS/"
+                class="font-mono text-[10px] tracking-widest uppercase px-6 py-3 bg-violet text-white hover:bg-violet/80 transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-eye text-xs"></i> View Project
+              </a>
+              <a href="#contact"
+                class="font-mono text-[10px] tracking-widest uppercase px-6 py-3 border border-white/10 text-slate/50 hover:border-violet/40 hover:text-violet transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-envelope text-xs"></i> Get Similar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects 2 & 3 — Side by Side -->
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Project 2 — Skincare Vendor -->
+        <div class="project-card group relative bg-card overflow-hidden flex flex-col">
+
+          <!-- Image -->
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"
+              alt="Skincare Vendor Website"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent"></div>
+
+            <div class="absolute top-5 left-5 font-mono text-5xl font-bold text-white/5 select-none">02</div>
+
+            <div class="absolute top-5 right-5 flex items-center gap-2 px-3 py-1.5 bg-dark/80 border border-green-500/30 backdrop-blur-sm">
+              <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+              <span class="font-mono text-[9px] text-green-400 tracking-widest">Live</span>
+            </div>
+
+            <!-- Category on image -->
+            <div class="absolute bottom-4 left-5">
+              <span class="font-mono text-[9px] tracking-widests uppercase text-cyan bg-dark/80 border border-cyan/20 px-3 py-1.5 backdrop-blur-sm">Skincare & Beauty</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-7 flex flex-col gap-4 flex-1">
+            <h3 class="font-headline text-2xl font-bold text-white">
+               Beauty <span class="violet-text">Collection</span>
+            </h3>
+            <p class="font-body text-xs text-slate/50 leading-relaxed">
+              Premium skincare vendor website with booking system, product showcase,
+              testimonials & WhatsApp integration for a Lagos-based beauty brand.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[9px] px-2 py-1 border border-violet/20 text-violet/60">HTML5</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-cyan/20 text-cyan/60">Tailwind</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-gold/20 text-gold/60">JavaScript</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 mt-1">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-cyan text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Booking System</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-cyan text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Product Shop</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-cyan text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Gallery</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-cyan text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Testimonials</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3 mt-auto pt-4 border-t border-white/5">
+              <a href="https://emmanuel-codem.github.io/NIKKY-s-SKIN-CARE-HUB./"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 bg-cyan/10 border border-cyan/20 text-cyan hover:bg-cyan hover:text-dark transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-eye text-xs"></i> View
+              </a>
+              <a href="#contact"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 border border-white/8 text-slate/40 hover:border-cyan/30 hover:text-cyan transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-envelope text-xs"></i> Get Similar
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 — Real Estate -->
+        <div class="project-card group relative bg-card overflow-hidden flex flex-col">
+
+          <!-- Image -->
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80"
+              alt="Real Estate Website"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent"></div>
+
+            <div class="absolute top-5 left-5 font-mono text-5xl font-bold text-white/5 select-none">03</div>
+
+            <div class="absolute top-5 right-5 flex items-center gap-2 px-3 py-1.5 bg-dark/80 border border-green-500/30 backdrop-blur-sm">
+              <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+              <span class="font-mono text-[9px] text-green-400 tracking-widest">Live</span>
+            </div>
+
+            <div class="absolute bottom-4 left-5">
+              <span class="font-mono text-[9px] tracking-widests uppercase text-gold bg-dark/80 border border-gold/20 px-3 py-1.5 backdrop-blur-sm">Real Estate</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-7 flex flex-col gap-4 flex-1">
+            <h3 class="font-headline text-2xl font-bold text-white">
+              Real Estate <span class="violet-text">Platform</span>
+            </h3>
+            <p class="font-body text-xs text-slate/50 leading-relaxed">
+              Premium property listing & agency website with property showcase,
+              search filters, inquiry forms & agent profiles for a Nigerian real estate brand.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[9px] px-2 py-1 border border-violet/20 text-violet/60">HTML5</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-cyan/20 text-cyan/60">Tailwind</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-gold/20 text-gold/60">JavaScript</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 mt-1">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Property Listings</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Search Filter</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Inquiry Form</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Agent Profiles</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3 mt-auto pt-4 border-t border-white/5">
+              <a href="https://emmanuel-codem.github.io/LUEX-ESTATE/REAL%20ESATE.html"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 bg-gold/10 border border-gold/20 text-gold hover:bg-gold hover:text-dark transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-eye text-xs"></i> View
+              </a>
+              <a href="#contact"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 border border-white/8 text-slate/40 hover:border-gold/30 hover:text-gold transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-envelope text-xs"></i> Get Similar
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Projects 4 & 5 — Side by Side -->
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Project 4 — Hair Stylist -->
+        <div class="project-card group relative bg-card overflow-hidden flex flex-col">
+
+          <!-- Image -->
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&q=80"
+              alt="Hair Stylist Website"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent"></div>
+
+            <div class="absolute top-5 left-5 font-mono text-5xl font-bold text-white/5 select-none">04</div>
+
+            <div class="absolute top-5 right-5 flex items-center gap-2 px-3 py-1.5 bg-dark/80 border border-green-500/30 backdrop-blur-sm">
+              <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+              <span class="font-mono text-[9px] text-green-400 tracking-widest">Live</span>
+            </div>
+
+            <div class="absolute bottom-4 left-5">
+              <span class="font-mono text-[9px] tracking-widests uppercase text-violet bg-dark/80 border border-violet/20 px-3 py-1.5 backdrop-blur-sm">Hair Styling</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-7 flex flex-col gap-4 flex-1">
+            <h3 class="font-headline text-2xl font-bold text-white">
+              Hair Stylist <span class="violet-text">Studio</span>
+            </h3>
+            <p class="font-body text-xs text-slate/50 leading-relaxed">
+              Luxury hair stylist booking website with service showcase, appointment
+              scheduling, gallery & client testimonials for a premium hair studio.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[9px] px-2 py-1 border border-violet/20 text-violet/60">HTML5</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-cyan/20 text-cyan/60">Tailwind</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-gold/20 text-gold/60">JavaScript</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 mt-1">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Booking System</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Services</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Gallery</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-violet text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Testimonials</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3 mt-auto pt-4 border-t border-white/5">
+              <a href="https://emmanuel-codem.github.io/FAVE-S-HAIRS/"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 bg-violet/10 border border-violet/20 text-violet hover:bg-violet hover:text-white transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-eye text-xs"></i> View
+              </a>
+              <a href="#contact"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 border border-white/8 text-slate/40 hover:border-violet/30 hover:text-violet transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-envelope text-xs"></i> Get Similar
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 — Jewelry Store -->
+        <div class="project-card group relative bg-card overflow-hidden flex flex-col">
+
+          <!-- Image -->
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80"
+              alt="Jewelry Store Website"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent"></div>
+
+            <div class="absolute top-5 left-5 font-mono text-5xl font-bold text-white/5 select-none">05</div>
+
+            <div class="absolute top-5 right-5 flex items-center gap-2 px-3 py-1.5 bg-dark/80 border border-green-500/30 backdrop-blur-sm">
+              <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+              <span class="font-mono text-[9px] text-green-400 tracking-widest">Live</span>
+            </div>
+
+            <div class="absolute bottom-4 left-5">
+              <span class="font-mono text-[9px] tracking-widests uppercase text-gold bg-dark/80 border border-gold/20 px-3 py-1.5 backdrop-blur-sm">Jewelry & Luxury</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-7 flex flex-col gap-4 flex-1">
+            <h3 class="font-headline text-2xl font-bold text-white">
+              Luxury <span class="violet-text">Jewelry Store</span>
+            </h3>
+            <p class="font-body text-xs text-slate/50 leading-relaxed">
+              Premium jewelry e-commerce website with product catalog, category
+              filters, quick order modal & WhatsApp integration for a high-end
+              Nigerian accessories brand.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[9px] px-2 py-1 border border-violet/20 text-violet/60">HTML5</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-cyan/20 text-cyan/60">Tailwind</span>
+              <span class="font-mono text-[9px] px-2 py-1 border border-gold/20 text-gold/60">JavaScript</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 mt-1">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Product Catalog</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Category Filter</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">Quick Order</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check text-gold text-xs"></i>
+                <span class="font-body text-xs text-slate/40">WhatsApp Orders</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3 mt-auto pt-4 border-t border-white/5">
+              <a href="https://emmanuel-codem.github.io/BOXIFY-AFRICAN/"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 bg-gold/10 border border-gold/20 text-gold hover:bg-gold hover:text-dark transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-eye text-xs"></i> View
+              </a>
+              <a href="#contact"
+                class="font-mono text-[9px] tracking-widests uppercase px-5 py-2.5 border border-white/8 text-slate/40 hover:border-gold/30 hover:text-gold transition-all duration-300 flex items-center gap-2">
+                <i class="fas fa-envelope text-xs"></i> Get Similar
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="mt-16 flex flex-col items-center gap-5 text-center">
+      <p class="font-body text-sm text-slate/40">
+        Impressed? Let's build something amazing together.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="#contact"
+          class="font-mono text-[10px] tracking-widests uppercase px-10 py-4 bg-violet text-white hover:bg-violet/80 transition-all duration-300 shadow-lg shadow-violet/25 flex items-center gap-3">
+          <i class="fas fa-rocket"></i> Start a Project
+        </a>
+        <a href="mailto:jakesamme99@gmail.com"
+          class="font-mono text-[10px] tracking-widests uppercase px-10 py-4 border border-white/10 text-slate/50 hover:border-cyan hover:text-cyan transition-all duration-300 flex items-center gap-3">
+          <i class="fas fa-envelope"></i> Hire Me
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom border -->
+  <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan/30 to-transparent"></div>
+</section>
+
+<!-- ========== CONTACT SECTION ========== -->
+<section id="contact" class="relative py-24 md:py-36 bg-dark overflow-hidden">
+
+  <!-- Background glows -->
+  <div class="absolute top-0 left-0 w-96 h-96 rounded-full bg-violet/5 blur-3xl"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-cyan/5 blur-3xl"></div>
+
+  <!-- Top border -->
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-violet/30 to-transparent"></div>
+
+  <!-- Big bg text -->
+  <div class="absolute top-1/2 -translate-y-1/2 right-0 font-headline text-[120px] md:text-[200px] font-bold text-white/[0.02] select-none pointer-events-none leading-none">
+    CONTACT
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-16 relative z-10">
+
+    <!-- Header -->
+    <div class="flex flex-col items-center text-center gap-4 mb-16">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-px bg-violet/50"></div>
+        <span class="font-mono text-[10px] tracking-[0.5em] uppercase text-violet">Get In Touch</span>
+        <div class="w-8 h-px bg-violet/50"></div>
+      </div>
+      <h2 class="font-headline text-4xl md:text-6xl font-bold text-white leading-tight">
+        Let's <span class="gradient-text">Work Together</span>
+      </h2>
+      <p class="font-body text-sm text-slate/50 max-w-xl leading-relaxed">
+        Have a project in mind? I'd love to hear about it.
+        Send me a message and let's build something amazing.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-10 items-start">
+
+      <!-- Left: Info -->
+      <div class="md:col-span-2 flex flex-col gap-6">
+
+        <!-- Contact Cards -->
+        <div class="flex flex-col gap-4">
+
+          <a href="mailto:jakesamme99@gmail.com"
+            class="group flex items-center gap-5 p-5 bg-card border border-white/5 hover:border-violet/30 transition-all duration-300">
+            <div class="w-12 h-12 bg-violet/10 flex items-center justify-center group-hover:bg-violet/20 transition-colors duration-300 shrink-0">
+              <i class="fas fa-envelope text-violet text-lg"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[9px] text-slate/30 tracking-widest mb-1">Email</p>
+              <p class="font-body text-sm text-white/70 group-hover:text-violet transition-colors duration-300">jakesamme99@gmail.com</p>
+            </div>
+          </a>
+
+          <a href="https://wa.me/2347076229524" target="_blank"
+            class="group flex items-center gap-5 p-5 bg-card border border-white/5 hover:border-[#25D366]/30 transition-all duration-300">
+            <div class="w-12 h-12 bg-[#25D366]/10 flex items-center justify-center group-hover:bg-[#25D366]/20 transition-colors duration-300 shrink-0">
+              <i class="fab fa-whatsapp text-[#25D366] text-lg"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[9px] text-slate/30 tracking-widest mb-1">WhatsApp</p>
+              <p class="font-body text-sm text-white/70 group-hover:text-[#25D366] transition-colors duration-300">07076229524</p>
+            </div>
+          </a>
+
+          <div class="group flex items-center gap-5 p-5 bg-card border border-white/5 hover:border-cyan/30 transition-all duration-300">
+            <div class="w-12 h-12 bg-cyan/10 flex items-center justify-center group-hover:bg-cyan/20 transition-colors duration-300 shrink-0">
+              <i class="fas fa-map-marker-alt text-cyan text-lg"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[9px] text-slate/30 tracking-widest mb-1">Location</p>
+              <p class="font-body text-sm text-white/70">Nigeria 🇳🇬</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex flex-col gap-3">
+          <p class="font-mono text-[9px] text-slate/25 tracking-widest">Find Me Online</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 border border-white/8 flex items-center justify-center text-slate/30 hover:border-violet hover:text-violet transition-all duration-300">
+              <i class="fab fa-github text-sm"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-white/8 flex items-center justify-center text-slate/30 hover:border-blue-400 hover:text-blue-400 transition-all duration-300">
+              <i class="fab fa-linkedin text-sm"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-white/8 flex items-center justify-center text-slate/30 hover:border-pink-400 hover:text-pink-400 transition-all duration-300">
+              <i class="fab fa-instagram text-sm"></i>
+            </a>
+            <a href="https://wa.me/2347076229524" target="_blank"
+              class="w-10 h-10 border border-white/8 flex items-center justify-center text-slate/30 hover:border-[#25D366] hover:text-[#25D366] transition-all duration-300">
+              <i class="fab fa-whatsapp text-sm"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Availability Card -->
+        <div class="bg-card border border-violet/15 p-6 relative">
+          <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-violet via-cyan to-gold"></div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+            <p class="font-mono text-[10px] text-green-400 tracking-widest">Available for work</p>
+          </div>
+          <p class="font-body text-xs text-slate/40 leading-relaxed">
+            Currently open to new projects. Response time is usually within 24 hours.
+            Let's build something great together! 🚀
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="md:col-span-3 bg-card border border-white/5 p-8 md:p-10 relative">
+        <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-violet via-cyan to-gold"></div>
+
+        <!-- Corner accents -->
+        <div class="absolute top-3 left-3 w-4 h-4 border-t border-l border-violet/30"></div>
+        <div class="absolute top-3 right-3 w-4 h-4 border-t border-r border-violet/30"></div>
+        <div class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-violet/30"></div>
+        <div class="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-violet/30"></div>
+
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-2 h-2 rounded-full bg-violet animate-pulse"></div>
+          <h3 class="font-headline text-2xl font-bold text-white">Send Me a Message</h3>
+        </div>
+
+        <form id="contact-form" onsubmit="submitContact(event)" class="flex flex-col gap-5">
+
+          <!-- Name & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2">
+              <label class="font-mono text-[9px] tracking-[0.4em] uppercase text-slate/30">Your Name *</label>
+              <input type="text" id="c-name" required placeholder="John Doe"
+                class="font-body text-sm px-4 py-3 bg-dark border border-white/8 text-white placeholder-slate/20 focus:outline-none focus:border-violet transition-colors duration-300"/>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="font-mono text-[9px] tracking-[0.4em] uppercase text-slate/30">Email Address *</label>
+              <input type="email" id="c-email" required placeholder="your@email.com"
+                class="font-body text-sm px-4 py-3 bg-dark border border-white/8 text-white placeholder-slate/20 focus:outline-none focus:border-violet transition-colors duration-300"/>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="flex flex-col gap-2">
+            <label class="font-mono text-[9px] tracking-[0.4em] uppercase text-slate/30">Phone / WhatsApp</label>
+            <input type="tel" id="c-phone" placeholder="07XXXXXXXXX"
+              class="font-body text-sm px-4 py-3 bg-dark border border-white/8 text-white placeholder-slate/20 focus:outline-none focus:border-violet transition-colors duration-300"/>
+          </div>
+
+          <!-- Project Type -->
+          <div class="flex flex-col gap-2">
+            <label class="font-mono text-[9px] tracking-[0.4em] uppercase text-slate/30">Project Type *</label>
+            <select id="c-type" required
+              class="font-body text-sm px-4 py-3 bg-dark border border-white/8 text-white focus:outline-none focus:border-violet transition-colors duration-300 appearance-none cursor-pointer">
+              <option value="" disabled selected>Select project type...</option>
+              <option value="E-Commerce / Vendor Store">🛍️ E-Commerce / Vendor Store</option>
+              <option value="Booking / Service Website">📅 Booking / Service Website</option>
+              <option value="Real Estate Website">🏠 Real Estate Website</option>
+              <option value="Portfolio Website">💼 Portfolio Website</option>
+              <option value="Hair / Beauty Website">💇 Hair / Beauty Website</option>
+              <option value="Business / Corporate Site">🏢 Business / Corporate Site</option>
+              <option value="Other">✨ Other</option>
+            </select>
+          </div>
+
+          <!-- Budget -->
+          <div class="flex flex-col gap-2">
+            <label class="font-mono text-[9px] tracking-[0.4em] uppercase text-slate/30">Budget Range</label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectBudget(this)" data-budget="Under ₦50,000"
+                class="budget-btn font-mono text-[9px] tracking-widest uppercase px-4 py-2 border border-white/8 text-slate/35 hover:border-violet hover:text-violet transition-all duration-300">
+                Under ₦50k
+              </button>
+              <button type="button" onclick="selectBudget(this)" data-budget="₦50,000 - ₦100,000"
+                class="budget-btn font-mono text-[9px] tracking-widest uppercase px-4 py-2 border border-white/8 text-slate/35 hover:border-violet hover:text-violet transition-all duration-300">
+                ₦50k - ₦100k
+              </button>
+              <button type="button" onclick="selectBudget(this)" data-budget="₦100,000 - ₦200,000"
+                class="budget-btn font-mono text-[9px] tracking-widest uppercase px-4 py-2 border border-white/8 text-slate/35 hover:border-violet hover:text-violet transition-all duration-300">
+                ₦100k - ₦200k
+              </button>
+              <button type="button" onclick="selectBudget(this)" data-budget="Above ₦200,000"
+                class="budget-btn font-mono text-[9px] tracking-widest uppercase px-4 py-2 border border-white/8 text-slate/35 hover:border-violet hover:text-violet transition-all duration-300">
+                Above ₦200k
+              </button>
+            </div>
+            <input type="hidden" id="c-budget" value=""/>
+          </div>
+
+          <!-- Message -->
+          <div class="flex flex-col gap-2">
+            <label class="font-mono text-[9px] tracking-[0.4em] uppercase text-slate/30">Project Details *</label>
+            <textarea id="c-message" required rows="4"
+              placeholder="Tell me about your project — what you need, your timeline, any specific features..."
+              class="font-body text-sm px-4 py-3 bg-dark border border-white/8 text-white placeholder-slate/20 focus:outline-none focus:border-violet transition-colors duration-300 resize-none"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit"
+            class="w-full font-mono text-[10px] tracking-[0.3em] uppercase py-4 bg-violet text-white hover:bg-violet/80 transition-all duration-300 shadow-lg shadow-violet/25 mt-2 flex items-center justify-center gap-3">
+            <span id="contact-btn-text"><i class="fas fa-paper-plane"></i> Send Message via WhatsApp</span>
+          </button>
+
+          <p class="font-mono text-[9px] text-slate/20 text-center tracking-wide">
+            Message goes directly to my WhatsApp. I reply within 24 hours. 🚀
+          </p>
+
+        </form>
+
+        <!-- Success -->
+        <div id="contact-success" class="hidden flex-col items-center text-center gap-6 py-14">
+          <div class="relative w-20 h-20 glow-anim">
+            <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-violet to-cyan opacity-20"></div>
+            <div class="absolute inset-0.5 rounded-xl bg-card flex items-center justify-center">
+              <i class="fas fa-check text-violet text-2xl"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-headline text-4xl font-bold text-white">Message Sent! 🚀</h3>
+            <p class="font-body text-sm text-slate/50 mt-2">Your message has been sent via WhatsApp.</p>
+            <p class="font-mono text-xs text-slate/30 mt-1 tracking-wide">I'll get back to you within 24 hours.</p>
+          </div>
+          <button onclick="resetContact()"
+            class="font-mono text-[10px] tracking-widest uppercase px-8 py-3 border border-violet/30 text-violet hover:bg-violet hover:text-white transition-all duration-300">
+            Send Another Message
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-violet/30 to-transparent"></div>
+</section>
+
+
+<!-- ========== FOOTER ========== -->
+<footer class="relative bg-darker pt-16 pb-8 overflow-hidden border-t border-white/5">
+
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#7C3AED08_0%,_transparent_60%)]"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-16 relative z-10">
+
+    <!-- Top -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-white/5">
+
+      <!-- Brand -->
+      <div class="md:col-span-2 flex flex-col gap-5">
+        <div class="flex items-center gap-3">
+          <div class="relative w-10 h-10 glow-anim">
+            <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-violet to-cyan opacity-30"></div>
+            <div class="absolute inset-0.5 rounded-xl bg-darker flex items-center justify-center">
+              <span class="font-headline text-base font-bold gradient-text">YL</span>
+            </div>
+          </div>
+          <div>
+            <span class="font-headline text-xl font-bold text-white">Nife Emmanuel</span>
+            <span class="block font-mono text-[8px] text-violet tracking-widest mt-0.5">Frontend Developer</span>
+          </div>
+        </div>
+        <p class="font-body text-sm text-slate/30 leading-relaxed max-w-sm">
+          Building premium websites for businesses, brands & entrepreneurs
+          across Nigeria and beyond. Turning ideas into digital experiences. 🚀
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 border border-white/8 flex items-center justify-center text-slate/30 hover:border-violet hover:text-violet transition-all duration-300">
+            <i class="fab fa-github text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 border border-white/8 flex items-center justify-center text-slate/30 hover:border-blue-400 hover:text-blue-400 transition-all duration-300">
+            <i class="fab fa-linkedin text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 border border-white/8 flex items-center justify-center text-slate/30 hover:border-pink-400 hover:text-pink-400 transition-all duration-300">
+            <i class="fab fa-instagram text-sm"></i>
+          </a>
+          <a href="https://wa.me/2347076229524" target="_blank"
+            class="w-9 h-9 border border-white/8 flex items-center justify-center text-slate/30 hover:border-[#25D366] hover:text-[#25D366] transition-all duration-300">
+            <i class="fab fa-whatsapp text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-mono text-[9px] tracking-[0.4em] uppercase text-violet/60">Navigation</h4>
+        <ul class="flex flex-col gap-2.5">
+          <li><a href="#home" class="font-body text-sm text-slate/30 hover:text-violet transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chevron-right text-[8px] text-violet/30"></i>Home</a></li>
+          <li><a href="#about" class="font-body text-sm text-slate/30 hover:text-violet transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chevron-right text-[8px] text-violet/30"></i>About</a></li>
+          <li><a href="#skills" class="font-body text-sm text-slate/30 hover:text-violet transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chevron-right text-[8px] text-violet/30"></i>Skills</a></li>
+          <li><a href="#projects" class="font-body text-sm text-slate/30 hover:text-violet transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chevron-right text-[8px] text-violet/30"></i>Projects</a></li>
+          <li><a href="#testimonials" class="font-body text-sm text-slate/30 hover:text-violet transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chevron-right text-[8px] text-violet/30"></i>Reviews</a></li>
+          <li><a href="#contact" class="font-body text-sm text-slate/30 hover:text-violet transition-colors duration-300 flex items-center gap-2"><i class="fas fa-chevron-right text-[8px] text-violet/30"></i>Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services & Contact -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-mono text-[9px] tracking-[0.4em] uppercase text-violet/60">Services</h4>
+        <ul class="flex flex-col gap-2.5 mb-4">
+          <li><span class="font-body text-sm text-slate/30 flex items-center gap-2"><i class="fas fa-store text-[8px] text-violet/30"></i>Vendor Stores</span></li>
+          <li><span class="font-body text-sm text-slate/30 flex items-center gap-2"><i class="fas fa-calendar text-[8px] text-violet/30"></i>Booking Sites</span></li>
+          <li><span class="font-body text-sm text-slate/30 flex items-center gap-2"><i class="fas fa-building text-[8px] text-violet/30"></i>Real Estate</span></li>
+          <li><span class="font-body text-sm text-slate/30 flex items-center gap-2"><i class="fas fa-briefcase text-[8px] text-violet/30"></i>Portfolios</span></li>
+        </ul>
+        <h4 class="font-mono text-[9px] tracking-[0.4em] uppercase text-violet/60">Contact</h4>
+        <ul class="flex flex-col gap-2">
+          <li class="flex items-center gap-2 font-body text-sm text-slate/30">
+            <i class="fab fa-whatsapp text-[#25D366]/50"></i>07076229524
+          </li>
+          <li class="flex items-center gap-2 font-body text-xs text-slate/30 break-all">
+            <i class="fas fa-envelope text-violet/50"></i>jakesamme99@gmail.com
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-slate/15 tracking-wide text-center md:text-left">
+        © 2025 Nife Emmanuel. All rights reserved. Built with ❤️ in Nigeria 🇳🇬
+      </p>
+      <div class="flex items-center gap-2">
+        <div class="w-1.5 h-1.5 rounded-full bg-violet animate-pulse"></div>
+        <p class="font-mono text-xs text-slate/15 tracking-wide">Available for new projects 🚀</p>
+      </div>
+      <div class="flex gap-5">
+        <a href="#" class="font-mono text-xs text-slate/15 hover:text-violet transition-colors duration-300">Privacy</a>
+        <a href="#" class="font-mono text-xs text-slate/15 hover:text-violet transition-colors duration-300">Terms</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ========== SCROLL TO TOP ========== -->
+<button id="scroll-top"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-8 right-8 z-50 w-12 h-12 bg-violet text-white flex items-center justify-center shadow-lg shadow-violet/30 opacity-0 translate-y-4 transition-all duration-300 hover:bg-violet/80 glow-anim">
+  <i class="fas fa-arrow-up text-sm"></i>
+</button>
+
+<!-- ========== WHATSAPP FLOAT ========== -->
+<a href="https://wa.me/2347076229524" target="_blank"
+  class="fixed bottom-8 left-8 z-50 flex items-center gap-3 bg-[#25D366] text-white px-5 py-3 shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:scale-105 transition-all duration-300">
+  <i class="fab fa-whatsapp text-xl"></i>
+  <span class="font-mono text-xs tracking-widest uppercase">Hire Me</span>
+</a>
+</main>
+
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+
+  // ---- BUDGET SELECTOR ----
+function selectBudget(btn) {
+  document.querySelectorAll('.budget-btn').forEach(b => {
+    b.classList.remove('bg-violet', 'text-white', 'border-violet');
+    b.classList.add('text-slate/35', 'border-white/8');
+  });
+  btn.classList.add('bg-violet', 'text-white', 'border-violet');
+  btn.classList.remove('text-slate/35', 'border-white/8');
+  document.getElementById('c-budget').value = btn.dataset.budget;
+}
+
+// ---- CONTACT FORM SUBMIT ----
+function submitContact(e) {
+  e.preventDefault();
+  document.getElementById('contact-btn-text').innerHTML = 'Sending...';
+
+  const name    = document.getElementById('c-name').value;
+  const email   = document.getElementById('c-email').value;
+  const phone   = document.getElementById('c-phone').value;
+  const type    = document.getElementById('c-type').value;
+  const budget  = document.getElementById('c-budget').value;
+  const message = document.getElementById('c-message').value;
+
+  const waMessage =
+`Hello Nife Emmanuel! 🚀
+
+*NEW PROJECT INQUIRY*
+
+👤 *Name:* ${name}
+📧 *Email:* ${email}
+📞 *Phone:* ${phone || 'Not provided'}
+🖥️ *Project Type:* ${type}
+💰 *Budget:* ${budget || 'Not specified'}
+
+📝 *Project Details:*
+${message}
+
+_Sent from NifeEmmanuelPortfolio.com_`;
+
+  setTimeout(() => {
+    window.open(`https://wa.me/2347076229524?text=${encodeURIComponent(waMessage)}`, '_blank');
+    document.getElementById('contact-form').classList.add('hidden');
+    const success = document.getElementById('contact-success');
+    success.classList.remove('hidden');
+    success.classList.add('flex');
+    document.getElementById('contact-btn-text').innerHTML = '<i class="fas fa-paper-plane"></i> Send Message via WhatsApp';
+  }, 1200);
+}
+
+// ---- RESET CONTACT ----
+function resetContact() {
+  document.getElementById('contact-form').reset();
+  document.getElementById('c-budget').value = '';
+  document.querySelectorAll('.budget-btn').forEach(b => {
+    b.classList.remove('bg-violet', 'text-white', 'border-violet');
+    b.classList.add('text-slate/35', 'border-white/8');
+  });
+  document.getElementById('contact-form').classList.remove('hidden');
+  const success = document.getElementById('contact-success');
+  success.classList.add('hidden');
+  success.classList.remove('flex');
+}
+
+    // ---- SKILL BARS ANIMATION ----
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.skill-bar-fill');
+      bars.forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const skillsContainer = document.getElementById('skills-container');
+if (skillsContainer) skillObserver.observe(skillsContainer);
+
+    // ---- TYPING EFFECT ----
+const typingTexts = [
+  'Premium Websites',
+  'Hair Vendor Sites',
+  'Skincare Stores',
+  'Real Estate Platforms',
+  'E-Commerce Solutions',
+  'Digital Experiences',
+];
+let typingIdx     = 0;
+let charIdx       = 0;
+let isDeleting    = false;
+const typingEl    = document.getElementById('typing-text');
+
+function typeEffect() {
+  const current = typingTexts[typingIdx];
+  if (isDeleting) {
+    typingEl.textContent = current.substring(0, charIdx - 1);
+    charIdx--;
+  } else {
+    typingEl.textContent = current.substring(0, charIdx + 1);
+    charIdx++;
+  }
+
+  if (!isDeleting && charIdx === current.length) {
+    setTimeout(() => isDeleting = true, 1500);
+  } else if (isDeleting && charIdx === 0) {
+    isDeleting = false;
+    typingIdx  = (typingIdx + 1) % typingTexts.length;
+  }
+
+  setTimeout(typeEffect, isDeleting ? 60 : 100);
+}
+
+setTimeout(typeEffect, 1000);
+
+  // ---- LOADER ----
+  const loaderTexts = [
+    'Initializing...',
+    'Loading Projects...',
+    'Building UI...',
+    'Almost Ready...',
+    'Welcome! 🚀'
+  ];
+  let loaderProgress = 0;
+  let loaderIdx = 0;
+
+  const loaderInt = setInterval(() => {
+    loaderProgress += Math.floor(Math.random() * 18 + 8);
+    if (loaderProgress > 100) loaderProgress = 100;
+    document.getElementById('loader-bar').style.width = loaderProgress + '%';
+    if (loaderIdx < loaderTexts.length - 1) {
+      loaderIdx++;
+      document.getElementById('loader-text').textContent = loaderTexts[loaderIdx];
+    }
+    if (loaderProgress >= 100) {
+      clearInterval(loaderInt);
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        loader.style.transform = 'scale(1.03)';
+        setTimeout(() => loader.style.display = 'none', 900);
+      }, 500);
+    }
+  }, 300);
+
+  // ---- NAVBAR SCROLL ----
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    const btn = document.getElementById('scroll-top');
+    if (btn) {
+      if (window.scrollY > 400) {
+        btn.classList.remove('opacity-0', 'translate-y-4');
+        btn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        btn.classList.add('opacity-0', 'translate-y-4');
+        btn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    }
+  });
+
+  // ---- MOBILE MENU ----
+  const menuBtn    = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon   = document.getElementById('menu-icon');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuIcon.className = mobileMenu.classList.contains('open')
+      ? 'fas fa-times' : 'fas fa-bars';
+  });
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    menuIcon.className = 'fas fa-bars';
+  }
+
+</script>
+
+</body>
+</html>
